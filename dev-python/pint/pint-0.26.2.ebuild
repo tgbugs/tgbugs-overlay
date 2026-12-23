@@ -3,10 +3,10 @@
 
 EAPI=8
 
-DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( pypy3 pypy3_11 python3_{10..11} )
+DISTUTILS_USE_PEP517=hatchling
+PYTHON_COMPAT=( pypy3_12 python3_{12..15} )
 PYPI_NO_NORMALIZE=1
-PYPI_PN=Pint
+PYPI_PN=pint
 
 inherit distutils-r1 pypi
 
@@ -21,9 +21,15 @@ IUSE="babel uncertainties test"
 
 DEPEND=""
 RDEPEND="${DEPEND}
+	dev-python/appdirs
+	dev-python/flexcache
+	dev-python/flexparser
 	babel? ( dev-python/babel[${PYTHON_USEDEP}] )
 	uncertainties? ( dev-python/uncertainties[${PYTHON_USEDEP}] )
 	test? ( dev-python/pytest-subtests[${PYTHON_USEDEP}] )
+	$(python_gen_cond_dep '
+		dev-python/typing-extensions[${PYTHON_USEDEP}]
+	' 3.10 pypy3 pypy3_11)
 "
 
 RESTRICT="!test? ( test )"
@@ -33,4 +39,11 @@ distutils_enable_tests pytest
 src_prepare () {
 	default
 	sed -i "s/PACKAGE_VERSION/${PV}/" ${S}/${PN}/__init__.py
+}
+
+python_test () {
+	local EPYTEST_IGNORE=(
+		pint/testsuite/benchmarks
+	)
+	epytest
 }
