@@ -29,7 +29,7 @@ RDEPEND="
 	>=dev-python/jaraco-functools-4.4.0[${PYTHON_USEDEP}]
 	>=dev-python/jaraco-text-4.0.0[${PYTHON_USEDEP}]
 	>=dev-python/more-itertools-10.8.0[${PYTHON_USEDEP}]
-	>=dev-python/packaging-25.0[${PYTHON_USEDEP}]
+	>=dev-python/packaging-26.3[${PYTHON_USEDEP}]
 	>=dev-python/platformdirs-4.4.0[${PYTHON_USEDEP}]
 	>=dev-python/wheel-0.45.1[${PYTHON_USEDEP}]
 "
