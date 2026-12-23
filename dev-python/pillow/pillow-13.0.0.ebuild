@@ -6,7 +6,7 @@ EAPI=8
 DISTUTILS_EXT=1
 # setuptools wrapper
 DISTUTILS_USE_PEP517=standalone
-PYTHON_COMPAT=( python3_{12..15} pypy3_11 )
+PYTHON_COMPAT=( python3_{12..15} pypy3_11 pypy3_12 )
 PYTHON_REQ_USE='tk?,threads(+)'
 
 inherit distutils-r1 multiprocessing toolchain-funcs virtualx
@@ -19,7 +19,7 @@ TEST_IMAGE_COMMIT="7077675d2cda485d63de4aefe0fefbf6f655c5a0"
 
 DESCRIPTION="Python Imaging Library (fork)"
 HOMEPAGE="
-	https://python-pillow.github.io/
+	https://python-pillow.org/
 	https://github.com/python-pillow/Pillow/
 	https://pypi.org/project/pillow/
 "
@@ -35,7 +35,7 @@ S=${WORKDIR}/${MY_P}
 
 LICENSE="HPND"
 SLOT="0"
-KEYWORDS="~alpha amd64 arm arm64 ppc ppc64 ~riscv x86"
+KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ~m68k ~mips ppc ppc64 ~riscv ~s390 ~sparc x86"
 IUSE="avif examples imagequant +jpeg jpeg2k lcms raqm test tiff tk truetype webp xcb zlib"
 REQUIRED_USE="
 	raqm? ( truetype )
@@ -83,11 +83,6 @@ EPYTEST_XDIST=1
 distutils_enable_tests pytest
 
 src_prepare() {
-	local PATCHES=(
-		# https://github.com/python-pillow/pillow/pull/7634
-		"${FILESDIR}/${PN}-10.2.0-cross.patch"
-	)
-
 	distutils-r1_src_prepare
 
 	if use test; then
@@ -122,7 +117,13 @@ python_configure_all() {
 	EOF
 
 	tc-export PKG_CONFIG
+
 	export MAX_CONCURRENCY=$(makeopts_jobs)
+	# For 32-bit, just cap at 4 jobs to avoid pybind11 allocating
+	# like crazy (bug #970414).
+	if [[ $(tc-get-ptr-size) == 4 ]]; then
+		MAX_CONCURRENCY=$(( MAX_CONCURRENCY < 4 ? MAX_CONCURRENCY : 4 ))
+	fi
 }
 
 src_test() {
