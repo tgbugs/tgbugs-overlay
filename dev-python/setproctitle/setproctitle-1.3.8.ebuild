@@ -25,11 +25,6 @@ EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
 
 src_prepare() {
-	local PATCHES=(
-		# https://github.com/dvarrazzo/py-setproctitle/commit/68125abf821ee6ebfb4a4eb86ffe655a4c072c9e
-		"${FILESDIR}/${P}-py315.patch"
-	)
-
 	distutils-r1_src_prepare
 
 	# remove the override that makes extension builds non-fatal
