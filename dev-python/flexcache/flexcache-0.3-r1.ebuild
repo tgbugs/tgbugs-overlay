@@ -4,11 +4,11 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..15} pypy3_11 )
+PYTHON_COMPAT=( python3_{12..15} pypy3_11 pypy3_12 )
 
 inherit pypi distutils-r1
 
-DESCRIPTION=""
+DESCRIPTION="cache expensive calculations to disk"
 HOMEPAGE="
 	https://pypi.org/project/flexcache/
 	https://github.com/hgrecco/flexcache
