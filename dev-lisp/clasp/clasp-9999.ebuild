@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( pypy{3,} python{2_7,3_{4,5,6,7}} )
+PYTHON_COMPAT=( python3_{12..15} )
 PYTHON_REQ_USE="threads"
 
 inherit git-r3 python-any-r1 waf-utils llvm
