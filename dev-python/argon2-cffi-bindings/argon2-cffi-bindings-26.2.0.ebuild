@@ -5,7 +5,8 @@ EAPI=8
 
 DISTUTILS_EXT=1
 DISTUTILS_USE_PEP517=scikit-build-core
-PYTHON_COMPAT=( python3_{12..15} pypy3_11 )
+PYPI_VERIFY_REPO=https://github.com/hynek/argon2-cffi-bindings
+PYTHON_COMPAT=( python3_{12..15} pypy3_11 pypy3_12 )
 
 inherit distutils-r1 pypi
 
@@ -26,13 +27,13 @@ DEPEND="
 BDEPEND="
 	>=dev-python/setuptools-scm-6.2[${PYTHON_USEDEP}]
 	$(python_gen_cond_dep '
-		dev-python/cffi[${PYTHON_USEDEP}]
+		>=dev-python/cffi-2.1.1[${PYTHON_USEDEP}]
 	' 'python*')
 "
 RDEPEND="
 	${DEPEND}
 	$(python_gen_cond_dep '
-		dev-python/cffi[${PYTHON_USEDEP}]
+		>=dev-python/cffi-2.1.1[${PYTHON_USEDEP}]
 	' 'python*')
 "
 
