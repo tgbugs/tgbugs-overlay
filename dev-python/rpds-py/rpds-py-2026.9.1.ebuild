@@ -6,26 +6,26 @@ EAPI=8
 DISTUTILS_EXT=1
 DISTUTILS_USE_PEP517=maturin
 PYPI_VERIFY_REPO=https://github.com/crate-py/rpds
-PYTHON_COMPAT=( python3_{12..15} python3_{14..15}t pypy3_11 )
+PYTHON_COMPAT=( python3_{12..15} python3_{14..15}t pypy3_11 pypy3_12 )
 
 CRATES="
-	archery@1.2.2
+	archery@1.2.3
 	heck@0.5.0
 	libc@0.2.177
 	once_cell@1.21.3
 	portable-atomic@1.11.1
 	proc-macro2@1.0.103
-	pyo3-build-config@0.29.0
-	pyo3-ffi@0.29.0
-	pyo3-macros-backend@0.29.0
-	pyo3-macros@0.29.0
-	pyo3@0.29.0
+	pyo3-build-config@0.29.3
+	pyo3-ffi@0.29.3
+	pyo3-macros-backend@0.29.3
+	pyo3-macros@0.29.3
+	pyo3@0.29.3
 	quote@1.0.42
 	rpds@1.2.1
 	smallvec@1.15.1
 	syn@2.0.111
 	target-lexicon@0.13.3
-	triomphe@0.1.15
+	triomphe@0.1.16
 	unicode-ident@1.0.22
 "
 
