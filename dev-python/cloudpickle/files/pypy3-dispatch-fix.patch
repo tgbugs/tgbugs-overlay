@@ -1,0 +1,13 @@
+diff --git a/cloudpickle/cloudpickle.py b/cloudpickle/cloudpickle.py
+index 0888230..7ac3bf6 100644
+--- a/cloudpickle/cloudpickle.py
++++ b/cloudpickle/cloudpickle.py
+@@ -1339,7 +1339,7 @@     def __init__(self, file, protocol=None, buffer_callback=None):
+         self.globals_ref = {}
+         self.proto = int(protocol)
+ 
+-    if not PYPY:
++    if not hasattr(pickle.Pickler, "dispatch"):
+         # pickle.Pickler is the C implementation of the CPython pickler and
+         # therefore we rely on reduce_override method to customize the pickler
+         # behavior.
