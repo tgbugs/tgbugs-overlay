@@ -5,7 +5,7 @@ EAPI=8
 
 DISTUTILS_USE_PEP517=flit
 PYPI_PN="Flask-SQLAlchemy"
-PYTHON_COMPAT=( pypy3 pypy3_11 python3_{10..14} )
+PYTHON_COMPAT=( pypy3 pypy3_11 python3_{10..14} pypy3_12 )
 
 inherit distutils-r1 pypi
 

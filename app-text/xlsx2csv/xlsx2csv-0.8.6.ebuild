@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{10..14} pypy3_11 )
+PYTHON_COMPAT=( python3_{10..14} pypy3_11 pypy3_12 )
 PYTHON_REQ_USE="xml(+)"
 DISTUTILS_USE_PEP517=setuptools
 

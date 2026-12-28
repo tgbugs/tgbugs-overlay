@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..15} pypy3_11 )
+PYTHON_COMPAT=( python3_{12..15} pypy3_11 pypy3_12 )
 inherit python-r1
 
 DESCRIPTION="meta package for package builders"

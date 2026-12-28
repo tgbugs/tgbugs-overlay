@@ -7,7 +7,7 @@ EAPI=8
 # if the extensions weren't built, so we always build them.
 DISTUTILS_EXT=1
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..15} pypy3_11 )
+PYTHON_COMPAT=( python3_{12..15} pypy3_11 pypy3_12 )
 
 inherit distutils-r1 pypi
 

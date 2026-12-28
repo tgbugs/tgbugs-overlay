@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..15} pypy3_11 )
+PYTHON_COMPAT=( python3_{12..15} pypy3_11 pypy3_12 )
 PYPI_VERIFY_REPO=https://github.com/martinblech/xmltodict
 DISTUTILS_USE_PEP517=setuptools
 

@@ -5,7 +5,7 @@ EAPI=8
 
 DISTUTILS_USE_PEP517=hatchling
 DISTUTILS_UPSTREAM_PEP517=standalone
-PYTHON_COMPAT=( python3_{10..14} pypy3 pypy3_11 )
+PYTHON_COMPAT=( python3_{10..14} pypy3 pypy3_11 pypy3_12 )
 
 inherit pypi distutils-r1
 
