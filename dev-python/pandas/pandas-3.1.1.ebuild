@@ -102,6 +102,11 @@ EPYTEST_PLUGINS=()
 EPYTEST_XDIST=1
 distutils_enable_tests pytest
 
+python_compile() {
+	local -x PYTHONSAFEPATH=1
+	distutils-r1_python_compile
+}
+
 src_test() {
 	virtx distutils-r1_src_test
 }
