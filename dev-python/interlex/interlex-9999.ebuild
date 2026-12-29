@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..15} pypy3 pypy3_11 pypy3_12 )
+PYTHON_COMPAT=( python3_{12..15} pypy3_11 pypy3_12 )
 inherit distutils-r1
 
 if [[ ${PV} == "9999" ]]; then
@@ -47,9 +47,10 @@ RDEPEND="
 	)
 	>=dev-python/psycopg-3[${PYTHON_USEDEP}]
 	$(python_gen_cond_dep 'dev-python/psycopg:2[${PYTHON_USEDEP}]' python3_{12..15})
-	$(python_gen_cond_dep 'dev-python/psycopg2cffi[${PYTHON_USEDEP}]' pypy3 pypy3_11)
+	$(python_gen_cond_dep 'dev-python/psycopg2cffi[${PYTHON_USEDEP}]' pypy3_11 pypy3_12)
 	>=dev-python/pyontutils-0.1.32[${PYTHON_USEDEP}]
 	>=dev-python/rdflib-6.0.2[${PYTHON_USEDEP}]
+	dev-python/rsa[${PYTHON_USEDEP}]
 	dev-python/setuptools[${PYTHON_USEDEP}]
 	alt? (
 		dev-python/pymysql[${PYTHON_USEDEP}]
