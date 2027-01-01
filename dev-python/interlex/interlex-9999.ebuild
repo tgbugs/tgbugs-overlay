@@ -103,6 +103,8 @@ src_install() {
 	fowners ${USERGROUP}:${USERGROUP} "/var/log/${PN}"
 	newinitd "resources/interlex.rc" interlex
 	newconfd "resources/interlex.confd" interlex
+	newinitd "resources/interlex-es-index.rc" interlex-es-index
+	newconfd "resources/interlex-es-index.confd" interlex-es-index
 	if use alt; then
 		newinitd "alt/resources/filesystem/etc/init.d/ilxalt" ilxalt
 		newconfd "alt/resources/filesystem/etc/conf.d/ilxalt" ilxalt
